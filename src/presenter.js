@@ -1,6 +1,7 @@
 const nombreInput = document.querySelector("#nombre");
 const generoInput = document.querySelector("#genero");
 const edadInput = document.querySelector("#edad");
+const idiomaInput = document.querySelector("#idioma");
 const form = document.querySelector("#saludador-form");
 const resultadoDiv = document.querySelector("#resultado-div");
 
@@ -9,19 +10,26 @@ form.addEventListener("submit", (event) => {
   const nombre = nombreInput.value;
   const genero = generoInput.value;
   const edad = parseInt(edadInput.value);
+  const idioma = idiomaInput.value;
   
   let fechaActual = new Date(); //[cite: 1]
   let horaActual = fechaActual.getHours(); //[cite: 1]
   let saludoTiempo = "";
   let titulo = "";
 
-  if (horaActual < 12) { saludoTiempo = "Buenos días"; } 
-  else if (horaActual < 19) { saludoTiempo = "Buenas tardes"; } 
-  else { saludoTiempo = "Buenas noches"; }
+  if (idioma === "es") {
+    if (horaActual < 12) { saludoTiempo = "Buenos días"; } 
+    else if (horaActual < 19) { saludoTiempo = "Buenas tardes"; } 
+    else { saludoTiempo = "Buenas noches"; }
+  } else if (idioma === "en") {
+    if (horaActual < 12) { saludoTiempo = "Good morning"; } 
+    else if (horaActual < 19) { saludoTiempo = "Good afternoon"; } 
+    else { saludoTiempo = "Good evening"; }
+  }
 
   if (edad > 30) {
-    if (genero === "M") { titulo = "Sr. "; } 
-    else if (genero === "F") { titulo = "Sra. "; }
+    if (genero === "M") { titulo = idioma === "es" ? "Sr. " : "Mr. "; } 
+    else if (genero === "F") { titulo = idioma === "es" ? "Sra. " : "Mrs. "; }
   }
 
   resultadoDiv.innerHTML = `<p>${saludoTiempo} ${titulo}${nombre}</p>`;
