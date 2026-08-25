@@ -12,8 +12,15 @@ form.addEventListener("submit", (event) => {
   const edad = parseInt(edadInput.value);
   const idioma = idiomaInput.value;
   
-  let fechaActual = new Date(); //[cite: 1]
-  let horaActual = fechaActual.getHours(); //[cite: 1]
+  if(edad <0){
+    resultado.resultadoDiv.innerHTML = `<p>La edad no puede ser negativa</p>`;
+    return ;
+  }
+  let nombreFinal= nombre.trim()==""
+  ?(idioma==="es"?"visitante":"visitor")
+  :nombre;
+  let fechaActual = new Date(); 
+  let horaActual = fechaActual.getHours(); 
   let saludoTiempo = "";
   let titulo = "";
 
@@ -32,5 +39,5 @@ form.addEventListener("submit", (event) => {
     else if (genero === "F") { titulo = idioma === "es" ? "Sra. " : "Mrs. "; }
   }
 
-  resultadoDiv.innerHTML = `<p>${saludoTiempo} ${titulo}${nombre}</p>`;
+  resultadoDiv.innerHTML = `<p>${saludoTiempo} ${titulo}${nombreFinal}</p>`;
 });
